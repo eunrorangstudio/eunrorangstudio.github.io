@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROMI 프로미 · 무료 AI 프롬프트 · 자료 서랍</title>
+<meta name="description" content="프로미(PROMI)가 영상에서 실제로 쓴 무료 AI 프롬프트와 배포 자료를 한곳에 모았어요.">
+<meta property="og:title" content="PROMI 프로미 · 무료 AI 프롬프트 · 자료 서랍">
+<meta property="og:description" content="영상에서 실제로 쓴 프롬프트와 배포 자료를 모아 둔 서랍이에요.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FFD83D'/%3E%3Ctext x='32' y='46' font-family='Arial,Helvetica,sans-serif' font-size='40' font-weight='900' text-anchor='middle' fill='%23111113'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#FAFAFA; --surface:#FFFFFF; --fg:#111113; --sub:#6E6E74; --line:#E4E4E7; --line-strong:#C7C7CC;
+  --accent:#FFD83D; --accent-ink:#111113;
+  --green:#2E9E63; --amber:#B78103; --red:#D64545; --gray:#9A9AA1;
+  --toast-bg:#111113; --toast-fg:#FFFFFF;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --bg:#111113; --surface:#17171A; --fg:#F3F3F4; --sub:#9B9BA2; --line:#2A2A2F; --line-strong:#46464E;
+  --accent:#FFD83D; --accent-ink:#111113;
+  --green:#4CC38A; --amber:#E3B341; --red:#F06A6A; --gray:#77777E;
+  --toast-bg:#F3F3F4; --toast-fg:#111113;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:"Pretendard", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size:15px; line-height:1.6; letter-spacing:-0.01em;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  word-break:keep-all; overflow-wrap:anywhere;
+}
+[hidden]{display:none !important}
+a{color:inherit}
+button{font:inherit;color:inherit}
+::selection{background:var(--accent);color:#111113}
+:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+
+/* header */
+.site-header{padding:34px 0 26px}
+.header-grid{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.wordmark{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em}
+.sq{width:10px;height:10px;background:var(--accent);flex:none}
+h1{margin:12px 0 0;font-size:27px;line-height:1.25;font-weight:800;letter-spacing:-0.035em}
+.lede{margin:10px 0 0;font-size:14px;line-height:1.65;color:var(--sub);max-width:46ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:var(--surface);font-size:12.5px;font-weight:600;text-decoration:none;letter-spacing:-0.01em;transition:border-color .15s}
+.chip:hover{border-color:var(--fg)}
+.arr{font-size:11px;color:var(--sub);line-height:1}
+.icon-btn{flex:none;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:4px;background:var(--surface);cursor:pointer;transition:border-color .15s}
+.icon-btn:hover{border-color:var(--fg)}
+.icon-btn svg{display:block}
+.i-sun{display:none}
+[data-theme="dark"] .i-sun{display:block}
+[data-theme="dark"] .i-moon{display:none}
+
+/* controls */
+.controls-bar{position:sticky;top:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;background:none;border:0;border-bottom:2px solid transparent;padding:13px 0 11px;font-size:14px;font-weight:600;color:var(--sub);cursor:pointer;white-space:nowrap;transition:color .15s}
+.tab:hover{color:var(--fg)}
+.tab.active{color:var(--fg);font-weight:700;border-bottom-color:var(--accent)}
+.search-row{display:flex;align-items:center;gap:12px;padding:10px 0 12px}
+.search-box{position:relative;flex:1;min-width:0}
+.search-box .s-ico{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--sub);pointer-events:none}
+.search-box input{width:100%;height:40px;border:1px solid var(--line);border-radius:4px;background:var(--surface);padding:0 36px 0 34px;font:inherit;font-size:16px;line-height:1;color:var(--fg);appearance:none;-webkit-appearance:none;transition:border-color .15s}
+.search-box input::placeholder{color:var(--sub);font-size:14px}
+.search-box input::-webkit-search-decoration,.search-box input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.search-box input:focus{outline:none;border-color:var(--fg)}
+.clear-btn{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:30px;height:30px;display:none;place-items:center;border:0;background:none;color:var(--sub);cursor:pointer;border-radius:3px}
+.clear-btn:hover{color:var(--fg)}
+.search-box.has-value .clear-btn{display:grid}
+.count{flex:none;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* list */
+.list{border-bottom:1px solid var(--line)}
+.item{border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item-head{display:grid;grid-template-columns:46px 1fr 22px;gap:12px;align-items:start;width:100%;padding:18px 0;background:none;border:0;text-align:left;cursor:pointer}
+.item-idx{padding-top:4px;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+.item-main{display:block;min-width:0}
+.item-title{display:block;font-size:16.5px;font-weight:700;line-height:1.35;letter-spacing:-0.02em}
+.item-sub{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;color:var(--sub)}
+.plus{position:relative;width:22px;height:22px;margin-top:3px;color:var(--sub);transition:transform .2s ease,color .15s}
+.plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;background:currentColor;transform:translate(-50%,-50%)}
+.plus::before{width:12px;height:1.5px}
+.plus::after{width:1.5px;height:12px}
+.item-head:hover .plus{color:var(--fg)}
+.item.open .plus{transform:rotate(45deg);color:var(--fg)}
+.item.open .item-idx{color:var(--fg)}
+
+.item-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s ease}
+.item.open .item-body{grid-template-rows:1fr}
+.item-body-inner{overflow:hidden;min-height:0}
+.body-pad{padding:0 0 24px}
+.summary{margin:0 0 4px;font-size:14px;line-height:1.7}
+
+.block-label{margin:18px 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.05em;color:var(--sub)}
+
+.prompt{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin-bottom:8px;overflow:hidden}
+.prompt-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 7px 7px 12px;border-bottom:1px solid var(--line)}
+.prompt-label{font-size:12px;font-weight:600;color:var(--sub);line-height:1.4}
+.copy-btn{flex:none;display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border:1px solid var(--line);border-radius:3px;background:var(--surface);font-size:11.5px;font-weight:700;cursor:pointer;transition:border-color .15s,background-color .15s}
+.copy-btn:hover{border-color:var(--fg)}
+.copy-btn.copied{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.copy-btn svg{display:block}
+.prompt-text{margin:0;padding:12px;font-family:inherit;font-size:13.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word;letter-spacing:-0.005em}
+
+.notes{margin:14px 0 0;padding:0;list-style:none}
+.notes li{position:relative;padding-left:12px;margin-top:5px;font-size:12.5px;line-height:1.65;color:var(--sub)}
+.notes li::before{content:"";position:absolute;left:0;top:.66em;width:4px;height:4px;background:var(--line-strong)}
+
+.callout{margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-left:2px solid var(--accent);border-radius:2px;background:var(--surface);font-size:13px;line-height:1.65}
+.callout b{font-weight:700}
+
+.facts{margin:14px 0 0;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--surface)}
+.fact{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.fact:last-child{border-bottom:0}
+.fact dt{margin:0;font-size:12.5px;font-weight:700;line-height:1.6}
+.fact dd{margin:0;font-size:12.5px;line-height:1.6;color:var(--fg)}
+
+.tool-list{margin:0;padding:0;list-style:none;border:1px solid var(--line);border-radius:4px;background:var(--surface);overflow:hidden}
+.tool{display:grid;grid-template-columns:26px 1fr auto;column-gap:10px;align-items:baseline;padding:11px 12px;border-bottom:1px solid var(--line)}
+.tool:last-child{border-bottom:0}
+.tool-num{font-size:11.5px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
+.tool-main{min-width:0}
+.tool-name{font-size:14px;font-weight:700;letter-spacing:-0.01em;line-height:1.4}
+.tool-star{color:var(--amber);font-size:12px}
+.tool-desc{margin-top:2px;font-size:12.5px;line-height:1.5;color:var(--sub)}
+.tool-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:5px;font-size:11.5px;color:var(--sub)}
+.tool-meta .sep{opacity:.5}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px;vertical-align:1px}
+.dot.g{background:var(--green)}
+.dot.a{background:var(--amber)}
+.dot.r{background:var(--red)}
+.dot.n{background:var(--gray)}
+.tool-link{font-size:12px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--line-strong);padding-bottom:1px;white-space:nowrap}
+.tool-link:hover{border-bottom-color:var(--fg)}
+
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line-strong);border-radius:4px;background:var(--surface);font-size:13px;font-weight:600;text-decoration:none;letter-spacing:-0.01em;transition:border-color .15s,opacity .15s}
+.btn:hover{border-color:var(--fg)}
+.btn.primary{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn.primary .arr{color:var(--bg);opacity:.7}
+.btn.primary:hover{opacity:.86}
+
+.empty{padding:56px 0;text-align:center;font-size:14px;color:var(--sub);line-height:1.8}
+.empty p{margin:0}
+.text-btn{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--fg);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+.site-footer{border-top:1px solid var(--line);margin-top:12px;padding:22px 0 44px;font-size:12px;line-height:1.7;color:var(--sub)}
+.footer-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600;color:var(--fg)}
+.site-footer p{margin:8px 0 0}
+
+.toast{position:fixed;left:50%;bottom:28px;z-index:100;padding:10px 16px;border-radius:4px;background:var(--toast-bg);color:var(--toast-fg);font-size:13px;font-weight:600;opacity:0;pointer-events:none;transform:translate(-50%,8px);transition:opacity .18s ease,transform .18s ease;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:480px){
+  h1{font-size:24px}
+  .item-head{grid-template-columns:38px 1fr 22px;gap:10px;padding:16px 0}
+  .item-title{font-size:16px}
+  .fact{grid-template-columns:1fr;gap:2px}
+  .tool{grid-template-columns:20px 1fr auto;column-gap:8px}
+  .panel-pad{padding-bottom:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-grid">
+    <div>
+      <div class="wordmark"><span class="sq" aria-hidden="true"></span>PROMI 프로미</div>
+      <h1>무료 AI 프롬프트 · 자료 서랍</h1>
+      <p class="lede">영상에서 실제로 쓴 문장과 배포 자료를 그대로 모았어요. 서랍을 눌러 열어 보세요.</p>
+      <nav class="chips" aria-label="채널 바로가기">
+        <a class="chip" href="https://www.instagram.com/_promi_ai/" target="_blank" rel="noopener">@_promi_ai<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="chip" href="https://www.youtube.com/@promi_ai_kr" target="_blank" rel="noopener">YouTube<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="chip" href="https://liberating-kitchen-b09.notion.site/AI-Creative-Portfolio-54731865cda083df932c01204fdf2165" target="_blank" rel="noopener">Portfolio<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="chip" href="https://litt.ly/promi_ai" target="_blank" rel="noopener">Littly<span class="arr" aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="다크 모드로 바꾸기" title="다크 모드">
+      <svg class="i-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="controls-bar">
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="폴더">
+      <button class="tab active" role="tab" aria-selected="true" data-folder="all" type="button">전체</button>
+      <button class="tab" role="tab" aria-selected="false" data-folder="reels" type="button">🎬 릴스</button>
+      <button class="tab" role="tab" aria-selected="false" data-folder="news" type="button">📰 카드뉴스</button>
+      <button class="tab" role="tab" aria-selected="false" data-folder="tools" type="button">🛠 추천 툴</button>
+      <button class="tab" role="tab" aria-selected="false" data-folder="channel" type="button">🔗 채널·문의</button>
+    </div>
+    <div class="search-row">
+      <div class="search-box" id="searchBox">
+        <svg class="s-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <input type="search" id="searchInput" placeholder="검색 — 냥이, 동물상, 새해, 비교, 클로드" aria-label="자료 검색" autocomplete="off" spellcheck="false">
+        <button class="clear-btn" id="clearBtn" type="button" aria-label="검색어 지우기">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+      </div>
+      <div class="count" id="count" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div id="list" class="list"></div>
+    <div id="empty" class="empty" hidden>
+      <p>찾는 자료가 없어요.</p>
+      <p>다른 검색어를 넣거나 <button type="button" id="resetBtn" class="text-btn">전체 자료 보기</button></p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-row">
+      <span>PROMI 프로미 · @_promi_ai</span>
+      <span>자료 정리 2027.01.01</span>
+    </div>
+    <p>프로미가 무료로 나눠 드리는 자료예요. 다른 곳에 옮길 때는 출처(PROMI · @_promi_ai)를 남겨 주세요.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var DATA = [
+    {
+      id:"ep04", folder:"reels", idx:"EP.04", title:"2027 새해 카드 만들기",
+      sub:"제미나이 나노 바나나 3 (무료) · 이름만 바꿔 새해 카드",
+      keywords:["새해","2027","새해 카드","카드","제미나이","나노 바나나","나노바나나","gemini","연말","인사말","양"],
+      summary:"제미나이의 나노 바나나 3로 새해 카드를 만들어요. 마음에 들면 이름만 바꿔서 여러 사람 카드를 뽑는 게 핵심이에요. 결제하지 않은 무료 계정에서 직접 해 본 순서와 문장 그대로예요.",
+      prompts:[
+        {label:"1단계 · 첫 카드 만들기 (한국어)", text:"색종이를 오려 겹쳐 만든 입체 새해 카드를 그려 줘. 가운데에는 통통하고 귀여운 빨간 양 한 마리, 뒤에는 금색 해와 둥근 언덕, 배경은 크림색. 맨 위에 큰 글자로 \"[민지]에게\", 그 아래에 \"새해 복 많이 받아\", 맨 아래에 작게 \"2027\"이라고 써 줘. 적어 준 글자 말고 다른 글자는 넣지 마. 세로 4:5."},
+        {label:"1단계 · 첫 카드 만들기 (English)", text:"Draw a 3D New Year card made of layered cut paper. One chubby, cute red sheep in the center, a golden sun and round hills behind it, cream background. At the top, write \"For [Olivia]\" in large letters, \"Happy New Year\" below it, and a small \"2027\" at the bottom. Do not add any other text. Vertical 4:5."},
+        {label:"2단계 · 이름만 바꾸기 (한/영)", text:"이름만 [서준]으로 바꿔 줘\nChange only the name to [Noah]"},
+        {label:"2단계 · 윗사람에게 보낼 때 (한/영)", text:"이름은 \"[지우 팀장님께]\"로, 인사는 \"새해 복 많이 받으세요\"로 바꿔 줘\nChange the name to \"Dear [Ms. Carter]\" and the greeting to \"Wishing you a happy New Year\""}
+      ],
+      notes:[
+        "무료 계정도 한도가 있어요. 다섯 장을 만드는 데 현재 한도의 21%, 주간 한도의 1%를 썼어요(2026-12-28, 무료 계정 1개 기준).",
+        "이름 말고 전화번호·주소는 적지 마세요. 무료 계정의 대화는 AI 학습에 쓰일 수 있어요.",
+        "받은 카드 구석의 별 표시는 제미나이가 넣는 표시예요. 지우지 말고 그대로 둬요."
+      ],
+      links:[
+        {label:"릴스 보기", url:"https://www.instagram.com/reel/Dhm9oEUtsjC/"},
+        {label:"쇼츠 보기", url:"https://www.youtube.com/shorts/iad1xy9M3fc"},
+        {label:"자료 열기", url:"https://claude.ai/artifact/T3K8NU9iEtmZHd1edFQs8d", primary:true}
+      ]
+    },
+    {
+      id:"ep03", folder:"reels", idx:"EP.03", title:"AI 동물상 테스트",
+      sub:"챗GPT · 셀카 1장 → 닮은 동물 화보",
+      keywords:["동물상","셀카","화보","수달","쿼카","고양이","강아지","동물","테스트","챗GPT","chatgpt"],
+      summary:"셀카 한 장으로 닮은 동물 화보를 만들어요. 동물을 먼저 정하고, 그 이름을 넣어 그림을 부탁하는 두 단계가 핵심이에요.",
+      prompts:[
+        {label:"1단계 · 닮은 동물 먼저 묻기", text:"첨부한 사진 속 사람의 얼굴형, 눈매, 표정, 분위기를 보고 가장 닮은 동물 하나를 골라 줘. 강아지와 고양이는 정말 닮았을 때만 골라 줘. 동물 이름과 닮은 점 세 가지만 짧게 알려 줘. 아직 이미지는 만들지 마."},
+        {label:"2단계 · 동물 이름을 넣어 화보 부탁하기 ([수달] 자리를 1단계 동물 이름으로 바꾸기)", text:"방금 고른 동물([수달])을 정확히 그려 줘. 다른 동물로 바꾸지 말고 반드시 [수달]과 함께 찍은 화보로 만들어 줘. 첨부한 사진 속 사람과 [수달]이 나란히 앉아 같은 표정으로 카메라를 보는 스튜디오 화보. 얼굴은 사진 그대로 유지하고, 옷 색은 [수달]의 털색에 맞춰 줘. 밝은 단색 배경, 세로 4:5, 글자는 넣지 마."},
+        {label:"마음에 안 들 때 · 얼굴이 달라졌을 때", text:"얼굴은 처음 올린 사진과 똑같이 하고, 나머지는 그대로 둬."},
+        {label:"마음에 안 들 때 · 다른 동물이 나왔을 때", text:"동물을 [수달]로 바꿔 줘. 나머지는 그대로 둬."}
+      ],
+      notes:[
+        "동물 이름을 먼저 정하고 다시 부탁했을 때 말한 그대로 나왔어요. 한 번에 다 부탁하면 말과 그림이 달라졌어요.",
+        "영상 속 화보는 챗GPT Plus 계정에서 만들었어요. 무료 계정도 이미지를 만들 수 있지만 한도가 있어요.",
+        "프로미 고양이 화보도 같은 두 문장으로 만들었어요. 프로미 자리에 내 캐릭터 이름을 넣으면 돼요. 영어 문장은 배포자료에 함께 있어요."
+      ],
+      links:[
+        {label:"릴스 보기", url:"https://www.instagram.com/reel/DhkY1K7KXXO/"},
+        {label:"쇼츠 보기", url:"https://www.youtube.com/shorts/gV859U7n0Qg"},
+        {label:"자료 열기", url:"https://claude.ai/artifact/1PazpY6seXUR1hbnu3FyaB", primary:true}
+      ]
+    },
+    {
+      id:"ep02", folder:"reels", idx:"EP.02", title:"메타 뮤즈 비디오 2",
+      sub:"muse.ai · 사진 1장 → 소리 있는 20초 영상",
+      keywords:["뮤즈","메타","영상","사진","20초","노을","muse","비디오","AI 영상","고양이 로봇"],
+      summary:"메타 뮤즈 비디오 2로 사진 한 장을 소리까지 있는 영상으로 만들어요. 영상에 쓴 문장 그대로와, 내 사진에 맞게 바꾸는 틀, 아쉬운 곳을 말로 고치는 문장이에요.",
+      prompts:[
+        {label:"영상에 쓴 문장 (한국어)", text:"이 사진 속 고양이 로봇이 눈 내리는 골목을 걷다가 카메라를 보고 손을 흔드는 영상을 만들어 줘. 세로 9:16, 20초, 발소리와 바람 소리 포함. 캐릭터 생김새는 사진 그대로 유지해 줘. (무료 한도 안에서만 실행하고 유료 결제는 절대 하지 마!)"},
+        {label:"내 사진에 맞게 바꾸기 (대괄호 안을 내 사진에 맞게 바꾸고 대괄호는 지우기)", text:"이 사진 속 [고양이 로봇]이 [눈 내리는 골목을 걷다가 카메라를 보고 손을 흔드는] 영상을 만들어 줘. 세로 9:16, [20초], [발소리와 바람 소리] 포함. 캐릭터 생김새는 사진 그대로 유지해 줘. (무료 한도 안에서만 실행하고 유료 결제는 절대 하지 마!)"},
+        {label:"아쉬운 곳 말로 고치기", text:"손을 흔드는 장면부터 노을빛으로 바꿔 줘. 나머지는 그대로 둬."},
+        {label:"English", text:"Make a video of the cat robot in this photo walking through a snowy alley, then looking at the camera and waving. Vertical 9:16, 20 seconds, with footsteps and wind. Keep the character exactly as in the photo. (Stay within the free limit and never make a paid purchase!)"}
+      ],
+      notes:[
+        "20초 영상 한 편에 3분쯤 걸렸고, 무료 한도 안에서 만들었어요. 영상 한 편이 한도를 얼마나 쓰는지는 공개되지 않았어요.",
+        "같은 문장도 결과가 매번 달라요. 다른 사람이 나온 사진은 허락을 받고 써 주세요."
+      ],
+      links:[
+        {label:"릴스 보기", url:"https://www.instagram.com/reel/DhfPSclhI7j/"},
+        {label:"쇼츠 보기", url:"https://www.youtube.com/shorts/7HZKEY5P5To"},
+        {label:"자료 열기", url:"https://claude.ai/artifact/LnrvWZ3yFQ5AEiugL4VxZu", primary:true}
+      ]
+    },
+    {
+      id:"ep01", folder:"reels", idx:"EP.01", title:"우리 집 고양이가 카톡을 보냈다?!",
+      sub:"챗GPT · 고양이 사진 1장으로 이모티콘 9개",
+      keywords:["냥이","고양이","이모티콘","카톡","반려동물","집사","9개","챗GPT","chatgpt"],
+      summary:"우리 집 고양이 사진 한 장으로 메신저용 이모티콘 9개를 만들어요. 완성한 그림은 카톡에 사진으로 보내는 방법이에요. 문구를 바꾸고 싶으면 따옴표 안만 바꾸면 돼요.",
+      prompts:[
+        {label:"이모티콘 9개 한 번에 만들기", text:"첨부한 사진 속 고양이로 메신저용 이모티콘을 만들어줘. 무늬는 그대로, 표정이랑 문구만 바꿔서 아홉 개 그려줘.\n- 정사각형 이미지 한 장을 가로 3칸, 세로 3칸으로 똑같이 나누기\n- 9칸 모두 같은 고양이로 보이게 털색, 무늬 위치, 눈 색, 귀 모양을 사진과 똑같이 유지하기\n- 고양이 특징: 사진에 보이는 그대로\n- 부드러운 색연필 손그림 느낌, 진한 갈색 외곽선, 흰 배경\n- 칸마다 고양이와 글자가 잘리지 않게 여백 두기\n- 문구는 칸 위쪽에 진한 갈색의 굵고 둥근 손글씨로, 아래 따옴표 안의 한글을 한 글자도 바꾸지 말고 쓰기\n- 따옴표와 번호는 그리지 말고, 다른 글자도 넣지 않기\n\n칸별 문구와 모습 (왼쪽 위부터 오른쪽으로):\n1. \"밥 내놔\": 입을 벌리고 앞발로 밥그릇을 짚기\n2. \"집 언제 와?\": 눈물을 글썽이며 알람 시계를 안기\n3. \"간식 사와\": 혀를 내밀고 간식 봉지를 들기\n4. \"읽씹하냥?\": 휴대폰을 두 앞발로 들고 빤히 보기\n5. \"뭐해?\": 벽 뒤에서 고개를 빼꼼 내밀기\n6. \"흥!\": 등을 돌리고 앉아 눈을 감고 고개를 치켜들기\n7. \"사랑해\": 큰 하트를 두 앞발로 안기\n8. \"잘 자\": 쿠션을 베고 웅크려 자기\n9. \"고마워\": 눈웃음을 지으며 두 앞발을 모으기"},
+        {label:"무늬가 달라졌을 때", text:"4번 칸만 고쳐줘. 처음 올린 사진과 무늬 위치와 눈 색을 똑같이 맞추고, 문구와 나머지 칸은 바꾸지 마."},
+        {label:"글자가 틀렸을 때", text:"4번 칸의 문구만 \"읽씹하냥?\"로 고쳐줘. 고양이 그림과 나머지 칸은 바꾸지 마."},
+        {label:"한 칸만 새로 만들 때", text:"방금 만든 이모티콘과 같은 그림체로 하나만 크게 그려줘. 모습은 휴대폰을 두 앞발로 들고 빤히 보기, 문구는 \"읽씹하냥?\". 고양이 무늬는 처음 사진과 똑같이, 흰 배경, 다른 글자는 없이."}
+      ],
+      notes:[
+        "완성된 그림을 휴대폰에 저장해 한 칸씩 정사각형으로 잘라 앨범에 모아 두고, 카톡 대화창에서 사진으로 보내요. 이모티콘 목록에 등록되지는 않아요.",
+        "AI 그림은 할 때마다 결과가 달라요. 글자·발가락·꼬리가 이상하면 다시 만들어 주세요. 고치다 다른 칸까지 바뀔 수 있으니 마음에 드는 칸은 먼저 저장해 두세요."
+      ],
+      links:[
+        {label:"릴스 보기", url:"https://www.instagram.com/reel/Dhc7x0AK87c/"},
+        {label:"쇼츠 보기", url:"https://www.youtube.com/shorts/zUr00-sgl7E"},
+        {label:"자료 열기", url:"https://claude.ai/artifact/NdWdswTjk4T48z9zxrMNb3", primary:true}
+      ]
+    },
+    {
+      id:"news01", folder:"news", idx:"NEWS 01", title:"AI 비서 3종 비교 — 하츠 vs 버드 vs 피클",
+      sub:"카카오 하츠 · 네이버 버드 · 피클 · 카드 7장",
+      keywords:["비교","뉴스카드","카드뉴스","AI 비서","비서","하츠","버드","피클","카카오","네이버","비교표"],
+      summary:"한국 AI 비서 3종을 7장 카드로 비교했어요. 카드에 못 담은 이야기와 출처는 인스타그램 캡션에 있어요. (2026-12-29 기준)",
+      facts:[
+        {k:"카카오 하츠", v:"카톡에서 두 손가락으로 아래로 쓸면 바로 호출 · 12/29 비공개 테스트, 내년 상반기 정식 출시 계획 · 요금은 기사에 없음"},
+        {k:"네이버 버드", v:"12/16 출시, 무료 운영 · 생산성 부문 구글 플레이 1위·앱 스토어 3위(12/23 기준) · 쇼핑·예약·지도·캘린더·메일과 직접 연동"},
+        {k:"피클", v:"10월 시범 출시, 57일 만에 월간 이용자 100만 명 돌파(12/10 회사 집계) · 누적 투자 7,300만 달러 · 무료로 시작, 유료 요금제도"}
+      ],
+      notes:[
+        "카드의 일러스트는 브랜드와 무관한 자체 제작 일러스트예요. 계획과 요금은 바뀔 수 있어요."
+      ],
+      links:[
+        {label:"인스타 카드 보기", url:"https://www.instagram.com/p/DhhaQH3k21m/"},
+        {label:"비교표 PDF 열기", url:"https://drive.google.com/file/d/1EEvu8_7aKlZIUfhsxza_9koMycRmJbdk/view?usp=drivesdk", primary:true}
+      ]
+    },
+    {
+      id:"tools15", folder:"tools", idx:"TOOLS", title:"클로드 코드 영상 제작 도구 15개",
+      sub:"붙여넣기만으로 영상 편집 · 3D · 모션그래픽 · 대량 제작",
+      keywords:["클로드","클로드 코드","claude code","영상","도구","툴","편집","3D","모션그래픽","ffmpeg","remotion","hyperframes","자막","자동화","15개"],
+      summary:"코딩을 몰라도 클로드 코드(Claude Code)에 붙여넣기만으로 영상 편집·3D·모션그래픽·자동 대량 제작을 할 수 있는 도구 15종 모음집이에요. (2026-12-31 정리)",
+      callout:"<b>추천 시작점</b> — 15개를 다 설치하지 말고, 찍어 둔 영상 컷 편집·자막은 <b>3번 FFmpeg Skill</b>, 촬영 없이 글만으로 영상 생성은 <b>14번 HyperFrames</b>부터 시작해 보세요.",
+      tools:[
+        {n:1,cat:"소스 준비",name:"yt-dlp",desc:"유튜브 등에서 영상 저장",diff:"보통",url:"https://github.com/yt-dlp/yt-dlp"},
+        {n:2,cat:"소스 준비",name:"Whisper",desc:"영상 속 말을 글자로",diff:"보통",url:"https://github.com/openai/whisper"},
+        {n:3,cat:"영상 편집",name:"FFmpeg Skill",star:true,desc:"말로 시키는 컷 편집·자막",diff:"쉬움",url:"https://github.com/kajisho5/ffmpeg-skill"},
+        {n:4,cat:"영상 편집",name:"Claude FFmpeg",desc:"영상 변환·압축·자르기",diff:"쉬움",url:"https://github.com/ychoi-kr/claude-ffmpeg-skill"},
+        {n:5,cat:"영상 편집",name:"Ghost Editor",desc:"말하는 영상을 릴스로",diff:"맥 전용",url:"https://github.com/kurbaitaev/ghost-editor"},
+        {n:6,cat:"영상 편집",name:"Claude Shorts",desc:"긴 영상을 쇼츠로",diff:"어려움",url:"https://github.com/AgriciDaniel/claude-shorts"},
+        {n:7,cat:"3D",name:"Three.js Skills",desc:"최신 방식의 3D 장면",diff:"쉬움",url:"https://github.com/CloudAI-X/threejs-skills"},
+        {n:8,cat:"3D",name:"Three.js Package",desc:"3D·물리 효과 스킬 24개",diff:"보통",url:"https://github.com/FreekHeijting/Three.js-Claude-Skill-Package"},
+        {n:9,cat:"모션그래픽",name:"Motion Skills",desc:"글자·차트·설명 영상",diff:"쉬움",url:"https://github.com/iart-ai/motion-skills"},
+        {n:10,cat:"모션그래픽",name:"Motion Graphics",desc:"내 말에 맞춘 자료 화면",diff:"쉬움",url:"https://github.com/Barty-Bart/motion-graphics"},
+        {n:11,cat:"모션그래픽",name:"Motion Director",desc:"기획부터 음성까지 한 편",diff:"보통",url:"https://github.com/mattypark/Motion-graphics-skill"},
+        {n:12,cat:"모션그래픽",name:"MotionClone",desc:"영상 움직임 따라 하기",diff:"어려움",url:"https://github.com/LPengYang/MotionClone"},
+        {n:13,cat:"대량 제작",name:"Remotion",desc:"코드로 영상 대량 제작",diff:"보통",url:"https://github.com/remotion-dev/remotion"},
+        {n:14,cat:"글 → 영상",name:"HyperFrames",star:true,desc:"글로 시켜서 영상 만들기",diff:"쉬움",url:"https://github.com/heygen-com/hyperframes"},
+        {n:15,cat:"스킬 모음",name:"Awesome Skills",desc:"다른 영상 스킬 찾기",diff:"보기만 하면 돼요",url:"https://github.com/zhuyansen/awesome-claude-video-skills"}
+      ],
+      notes:[
+        "클로드 코드는 유료 요금제가 필요해요. 시작 전에 Node.js LTS와 클로드 데스크톱 앱을 준비해요.",
+        "도구 이름을 누르면 각 도구의 GitHub 저장소로 바로 갑니다."
+      ]
+    },
+    {
+      id:"higgsfield", folder:"tools", idx:"TOOL", title:"힉스필드로 영상 만들어 보기",
+      sub:"프로미 리틀리에 올라 있는 제휴 링크",
+      keywords:["힉스필드","higgsfield","영상","제휴","툴","추천"],
+      summary:"프로미 리틀리 페이지에 올라 있는 제휴 링크예요. 이 링크로 들어가면 프로미에게도 도움이 돼요.",
+      links:[
+        {label:"힉스필드 열기", url:"https://higgsfield.ai/?fpr=usrz5l", primary:true}
+      ]
+    },
+    {
+      id:"ch-instagram", folder:"channel", idx:"INSTA", title:"인스타그램 @_promi_ai",
+      sub:"AI 뉴스 · 프롬프트 · 꿀팁",
+      keywords:["인스타","인스타그램","instagram","채널","릴스"],
+      summary:"새 릴스와 뉴스카드가 가장 먼저 올라와요.",
+      links:[
+        {label:"인스타그램 열기", url:"https://www.instagram.com/_promi_ai/", primary:true}
+      ]
+    },
+    {
+      id:"ch-youtube", folder:"channel", idx:"YOUTUBE", title:"유튜브 PROMI 프로미",
+      sub:"@promi_ai_kr · 쇼츠",
+      keywords:["유튜브","youtube","쇼츠","채널"],
+      summary:"인스타 릴스와 같은 영상을 쇼츠로 올려요.",
+      links:[
+        {label:"유튜브 열기", url:"https://www.youtube.com/@promi_ai_kr", primary:true}
+      ]
+    },
+    {
+      id:"ch-littly", folder:"channel", idx:"LITT.LY", title:"리틀리 litt.ly/promi_ai",
+      sub:"무료 자료 모음 페이지",
+      keywords:["리틀리","littly","링크","채널","자료"],
+      summary:"프로미의 모든 무료 자료와 채널 링크를 모아 둔 페이지예요.",
+      links:[
+        {label:"리틀리 열기", url:"https://litt.ly/promi_ai", primary:true}
+      ]
+    },
+    {
+      id:"ch-portfolio", folder:"channel", idx:"PORTFOLIO", title:"포트폴리오 (Notion)",
+      sub:"AI Creative Portfolio",
+      keywords:["포트폴리오","portfolio","노션","작업물","협업"],
+      summary:"프로미의 AI 콘텐츠 작업 포트폴리오예요.",
+      links:[
+        {label:"포트폴리오 열기", url:"https://liberating-kitchen-b09.notion.site/AI-Creative-Portfolio-54731865cda083df932c01204fdf2165", primary:true}
+      ]
+    },
+    {
+      id:"ch-contact", folder:"channel", idx:"CONTACT", title:"협업 · 제휴 문의",
+      sub:"인스타그램 DM 또는 리틀리 “협업 제안”",
+      keywords:["협업","제휴","문의","광고","contact"],
+      summary:"협업·제휴 제안은 리틀리 페이지의 “협업 제안” 버튼이나 인스타그램 DM으로 보내 주세요.",
+      links:[
+        {label:"인스타그램 DM", url:"https://www.instagram.com/_promi_ai/"},
+        {label:"리틀리 열기", url:"https://litt.ly/promi_ai"}
+      ]
+    }
+  ];
+
+  var DIFF_CLASS = {"쉬움":"g","보통":"a","어려움":"r","맥 전용":"n","보기만 하면 돼요":"n"};
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  function copyIcon(){
+    return '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5.5A1.5 1.5 0 0 1 6.5 4H15"/></svg>';
+  }
+
+  function promptHTML(item, p, i){
+    var pid = "p-" + item.id + "-" + i;
+    return '<div class="prompt">' +
+      '<div class="prompt-head">' +
+        '<span class="prompt-label">' + esc(p.label) + '</span>' +
+        '<button class="copy-btn" type="button" data-copy="' + pid + '" aria-label="문장 복사">' + copyIcon() + '<span class="copy-txt">복사</span></button>' +
+      '</div>' +
+      '<pre class="prompt-text" id="' + pid + '">' + esc(p.text) + '</pre>' +
+    '</div>';
+  }
+
+  function factsHTML(facts){
+    var rows = facts.map(function(f){
+      return '<div class="fact"><dt>' + esc(f.k) + '</dt><dd>' + esc(f.v) + '</dd></div>';
+    }).join('');
+    return '<dl class="facts">' + rows + '</dl>';
+  }
+
+  function toolsHTML(tools){
+    var rows = tools.map(function(t){
+      var dc = DIFF_CLASS[t.diff] || "n";
+      return '<li class="tool">' +
+        '<span class="tool-num">' + t.n + '</span>' +
+        '<div class="tool-main">' +
+          '<div class="tool-name">' + esc(t.name) + (t.star ? ' <span class="tool-star" aria-label="추천">★</span>' : '') + '</div>' +
+          '<div class="tool-desc">' + esc(t.desc) + '</div>' +
+          '<div class="tool-meta"><span>' + esc(t.cat || "") + '</span>' + (t.cat ? '<span class="sep">·</span>' : '') + '<span><i class="dot ' + dc + '"></i>' + esc(t.diff) + '</span></div>' +
+        '</div>' +
+        '<a class="tool-link" href="' + esc(t.url) + '" target="_blank" rel="noopener">GitHub ↗</a>' +
+      '</li>';
+    }).join('');
+    return '<ol class="tool-list">' + rows + '</ol>';
+  }
+
+  function linksHTML(links){
+    return '<div class="links">' + links.map(function(l){
+      return '<a class="btn' + (l.primary ? ' primary' : '') + '" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + '<span class="arr" aria-hidden="true">↗</span></a>';
+    }).join('') + '</div>';
+  }
+
+  function buildHay(item){
+    var parts = [item.idx, item.title, item.sub, item.keywords.join(" "), item.summary || "", (item.callout || "").replace(/<[^>]+>/g, " ")];
+    (item.prompts || []).forEach(function(p){ parts.push(p.label, p.text); });
+    (item.notes || []).forEach(function(n){ parts.push(n); });
+    (item.facts || []).forEach(function(f){ parts.push(f.k, f.v); });
+    (item.tools || []).forEach(function(t){ parts.push(t.name, t.desc, t.diff); });
+    (item.links || []).forEach(function(l){ parts.push(l.label); });
+    return parts.join(" ").toLowerCase().normalize("NFC");
+  }
+
+  function itemHTML(item){
+    var body = "";
+    body += '<p class="summary">' + esc(item.summary) + '</p>';
+    if(item.facts){ body += factsHTML(item.facts); }
+    if(item.callout){ body += '<div class="callout">' + item.callout + '</div>'; }
+    if(item.prompts && item.prompts.length){
+      body += '<div class="block-label">프롬프트</div>';
+      body += item.prompts.map(function(p, i){ return promptHTML(item, p, i); }).join('');
+    }
+    if(item.tools && item.tools.length){
+      body += '<div class="block-label">' + item.tools.length + '개 도구 · GitHub</div>';
+      body += toolsHTML(item.tools);
+    }
+    if(item.notes && item.notes.length){
+      body += '<div class="block-label">알아두기</div>';
+      body += '<ul class="notes">' + item.notes.map(function(n){ return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>';
+    }
+    if(item.links && item.links.length){ body += linksHTML(item.links); }
+
+    var bid = "body-" + item.id;
+    return '<article class="item" data-id="' + item.id + '" data-folder="' + item.folder + '">' +
+      '<button class="item-head" type="button" aria-expanded="false" aria-controls="' + bid + '">' +
+        '<span class="item-idx">' + esc(item.idx) + '</span>' +
+        '<span class="item-main"><span class="item-title">' + esc(item.title) + '</span><span class="item-sub">' + esc(item.sub) + '</span></span>' +
+        '<span class="plus" aria-hidden="true"></span>' +
+      '</button>' +
+      '<div class="item-body" id="' + bid + '"><div class="item-body-inner"><div class="body-pad">' + body + '</div></div></div>' +
+    '</article>';
+  }
+
+  var list = document.getElementById("list");
+  list.innerHTML = DATA.map(itemHTML).join('');
+
+  var items = Array.prototype.slice.call(list.querySelectorAll(".item"));
+  items.forEach(function(el, i){ el.dataset.search = buildHay(DATA[i]); });
+
+  var total = items.length;
+  var activeFolder = "all";
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var input = document.getElementById("searchInput");
+  var searchBox = document.getElementById("searchBox");
+  var clearBtn = document.getElementById("clearBtn");
+  var resetBtn = document.getElementById("resetBtn");
+  var countEl = document.getElementById("count");
+  var emptyEl = document.getElementById("empty");
+
+  function applyFilter(){
+    var q = input.value.trim().toLowerCase().normalize("NFC");
+    var tokens = q.split(/\s+/).filter(Boolean);
+    var shown = 0;
+    items.forEach(function(el){
+      var folderOk = activeFolder === "all" || el.dataset.folder === activeFolder;
+      var qOk = tokens.every(function(t){ return el.dataset.search.indexOf(t) !== -1; });
+      var show = folderOk && qOk;
+      el.hidden = !show;
+      if(show) shown++;
+    });
+    countEl.textContent = (shown === total) ? ("전체 " + total + "개") : (shown + " / " + total + "개");
+    emptyEl.hidden = shown > 0;
+    searchBox.classList.toggle("has-value", input.value.length > 0);
+  }
+
+  function setFolder(f){
+    activeFolder = f;
+    tabs.forEach(function(t){
+      var on = t.dataset.folder === f;
+      t.classList.toggle("active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    applyFilter();
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){ setFolder(t.dataset.folder); });
+  });
+
+  input.addEventListener("input", function(){
+    if(input.value.trim() && activeFolder !== "all"){ setFolder("all"); return; }
+    applyFilter();
+  });
+
+  clearBtn.addEventListener("click", function(){
+    input.value = "";
+    applyFilter();
+    input.focus();
+  });
+
+  resetBtn.addEventListener("click", function(){
+    input.value = "";
+    setFolder("all");
+    input.focus();
+  });
+
+  // toast
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 1800);
+  }
+
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "0";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  document.addEventListener("click", function(e){
+    var copyBtn = e.target.closest ? e.target.closest(".copy-btn") : null;
+    if(copyBtn){
+      var target = document.getElementById(copyBtn.getAttribute("data-copy"));
+      if(!target) return;
+      var txt = copyBtn.querySelector(".copy-txt");
+      copyText(target.textContent).then(function(ok){
+        if(ok){
+          copyBtn.classList.add("copied");
+          if(txt) txt.textContent = "복사됨";
+          toast("복사됐어요");
+          setTimeout(function(){
+            copyBtn.classList.remove("copied");
+            if(txt) txt.textContent = "복사";
+          }, 1600);
+        } else {
+          toast("복사에 실패했어요. 문장을 길게 눌러 복사해 주세요.");
+        }
+      });
+      return;
+    }
+    var head = e.target.closest ? e.target.closest(".item-head") : null;
+    if(head){
+      var item = head.closest(".item");
+      var open = item.classList.toggle("open");
+      head.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+  });
+
+  // theme
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeBtn");
+  function setTheme(t){
+    root.setAttribute("data-theme", t);
+    try { localStorage.setItem("promi-theme", t); } catch(e){}
+    var isDark = t === "dark";
+    themeBtn.setAttribute("aria-label", isDark ? "라이트 모드로 바꾸기" : "다크 모드로 바꾸기");
+    themeBtn.title = isDark ? "라이트 모드" : "다크 모드";
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if(!meta){ meta = document.createElement("meta"); meta.name = "theme-color"; document.head.appendChild(meta); }
+    meta.content = isDark ? "#111113" : "#FAFAFA";
+  }
+  var saved = null;
+  try { saved = localStorage.getItem("promi-theme"); } catch(e){}
+  setTheme(saved === "dark" ? "dark" : "light");
+  themeBtn.addEventListener("click", function(){
+    setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+
+  applyFilter();
+})();
+</script>
+</body>
+</html>
